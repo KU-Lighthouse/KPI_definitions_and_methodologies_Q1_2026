@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KU Lighthouse — Q1 2026 — Appendix A: Definitions & Methodology</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', Arial, sans-serif; font-size: 13px; color: #1a1a1a; background: #fff; }
+
+  .chapter-header { background: #122947; color: #fff; padding: 48px 52px 40px; position: relative; overflow: hidden; }
+  .chapter-header::before { content: ''; position: absolute; right: -50px; top: -80px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.07); }
+  .chapter-header::after { content: ''; position: absolute; right: 30px; top: 30px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.04); }
+  .ch-pre { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+  .chapter-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 400; color: #fff; line-height: 1.08; margin-bottom: 8px; }
+  .chapter-header .sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 16px; line-height: 1.7; }
+
+  .content { padding: 0 52px 52px; }
+
+  .section-label { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 18px; margin-top: 32px; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: #e0e0e0; }
+  .divider { height: 0.5px; background: #e8e8e8; margin: 28px 0 0; }
+
+  .tb { display: inline-block; font-size: 9px; padding: 2px 8px; border-radius: 10px; font-weight: 500; vertical-align: middle; }
+  .tb-s { background: #E1F5EE; color: #0F6E56; }
+  .tb-r { background: #EEEDFE; color: #3C3489; }
+  .tb-b { background: #E6F1FB; color: #185FA5; }
+
+  .method-card { background: #f7f7f7; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+  .method-card h3 { font-size: 12px; font-weight: 500; color: #122947; margin-bottom: 8px; }
+  .method-card p { font-size: 12px; color: #555; line-height: 1.65; margin-bottom: 6px; }
+  .method-card ul { padding-left: 16px; }
+  .method-card li { font-size: 12px; color: #555; line-height: 1.65; margin-bottom: 3px; }
+  .method-card li strong { color: #122947; font-weight: 500; }
+
+  .def-block { border-bottom: 0.5px solid #e8e8e8; padding: 16px 0; }
+  .def-block:last-child { border-bottom: none; }
+  .def-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .def-title { font-size: 13px; font-weight: 500; color: #122947; line-height: 1.3; }
+  .def-body { font-size: 12px; color: #555; line-height: 1.65; }
+  .def-body strong { color: #122947; font-weight: 500; }
+  .def-body ul { padding-left: 16px; margin-top: 6px; }
+  .def-body li { margin-bottom: 3px; }
+  .def-meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .meta-pill { font-size: 9px; padding: 2px 8px; border-radius: 8px; background: #f0f0f0; color: #888; border: 0.5px solid #e0e0e0; }
+  .meta-pill.high { background: #EAF3DE; color: #3B6D11; }
+  .meta-pill.med { background: #FAEEDA; color: #854F0B; }
+  .meta-pill.low { background: #FCEBEB; color: #A32D2D; }
+
+  .fict-bar { background: #FCEBEB; border-left: 3px solid #E24B4A; border-radius: 0 8px 8px 0; padding: 12px 14px; font-size: 11px; color: #A32D2D; line-height: 1.6; margin-top: 12px; }
+
+  .quality-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+  .quality-table th { text-align: left; font-weight: 500; color: #888; padding: 6px 8px; border-bottom: 0.5px solid #e0e0e0; font-size: 10px; }
+  .quality-table td { padding: 6px 8px; border-bottom: 0.5px solid #f0f0f0; color: #555; vertical-align: top; }
+  .quality-table td:first-child { color: #122947; font-weight: 500; }
+  .quality-table tr:last-child td { border-bottom: none; }
+
+  .footer-strip { background: #122947; margin-top: 52px; padding: 24px 52px; }
+  .footer-strip p { font-size: 10px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+  .footer-strip .fict-legend { color: rgba(228,75,74,0.7); margin-top: 6px; }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chapter-header, .footer-strip, .method-card, .fict-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="chapter-header">
+  <div class="ch-pre">UCPH Lighthouse — Q1 2026 · Appendix A</div>
+  <h1>Definitions &amp; Methodology</h1>
+</div>
+
+<div class="content">
+
+  <!-- ABOUT -->
+  <div>
+    <div class="section-label">About this section</div>
+    <div class="method-card">
+      <p>This section explains what each indicator measures, how data is collected, known limitations, and the data quality level assigned. It supports consistent interpretation and serves as reference for future external reporting.</p>
+      <p style="margin-top:7px">Data quality ratings — <span class="meta-pill high">High</span> <span class="meta-pill med">Medium</span> <span class="meta-pill low">Low</span> — reflect reliability and completeness at time of reporting.</p>
+    </div>
+  </div>
+
+  <!-- DATA QUALITY TABLE -->
+  <div>
+    <div class="section-label">Data quality overview</div>
+    <div class="method-card">
+      <table class="quality-table">
+        <thead><tr><th>Indicator</th><th>Track</th><th>Quality</th><th>Source</th><th>Status</th><th>Data responsible</th></tr></thead>
+        <tbody>
+          <tr><td>Innovation leads</td><td>Researcher</td><td><span class="meta-pill high">High</span></td><td>Inteum</td><td>New</td><td>Lene</td></tr>
+          <tr><td>IDFs registered</td><td>Researcher</td><td><span class="meta-pill high">High</span></td><td>Inteum</td><td>Established</td><td>Lene</td></tr>
+          <tr><td>Active cases (Empower)</td><td>Researcher</td><td><span class="meta-pill">Unknown</span></td><td>—</td><td>New</td><td>—</td></tr>
+          <tr><td>Licensing agreements</td><td>Researcher</td><td><span class="meta-pill high">High</span></td><td>Inteum</td><td>Established</td><td>Lene</td></tr>
+          <tr><td>Spin-outs formed</td><td>Researcher</td><td><span class="meta-pill high">High</span></td><td>Inteum</td><td>Established</td><td>Lene</td></tr>
+          <tr><td>EiR-supported spin-outs</td><td>Researcher</td><td><span class="meta-pill">N/A</span></td><td>N/A</td><td>Not established</td><td>Lene</td></tr>
+          <tr><td>PoC applications &amp; funded</td><td>Researcher</td><td><span class="meta-pill high">High</span></td><td>Inteum</td><td>Established</td><td>Lene</td></tr>
+          <tr><td>InnoExplore — applications, support declarations &amp; funded</td><td>Researcher</td><td><span class="meta-pill">Unknown</span></td><td>Excel register</td><td>Established</td><td>Hanne / Julie</td></tr>
+          <tr><td>Curricular courses supported</td><td>Student</td><td><span class="meta-pill med">Medium</span></td><td>2025-2026 Course teaching planning.xlsx</td><td>Review needed</td><td>Benedicte</td></tr>
+          <tr><td>Students in curricular courses</td><td>Student</td><td><span class="meta-pill low">Low</span></td><td>2025-2026 Course teaching planning.xlsx</td><td>Review needed</td><td>Benedicte</td></tr>
+          <tr><td>Educators in capacity building</td><td>Student</td><td><span class="meta-pill low">Low</span></td><td>2025-2026 Course teaching planning.xlsx</td><td>Review needed</td><td>Benedicte</td></tr>
+          <tr><td>ECTS projects</td><td>Student</td><td><span class="meta-pill med">Medium</span></td><td>Accelerace platform / participants.xlsx</td><td>Established</td><td>Benedicte</td></tr>
+          <tr><td>Student awareness (activities and student reach)</td><td>Student</td><td><span class="meta-pill med">Medium</span></td><td>AWARENESS 2026 activity data.xlsx</td><td>Established</td><td>Josefine</td></tr>
+          <tr><td>Student leads</td><td>Student</td><td><span class="meta-pill low">Low</span></td><td>Student Leads BSS.xlsx / Gecko Booking</td><td>Review needed</td><td>Benedicte</td></tr>
+          <tr><td>Student users (platform)</td><td>Student</td><td><span class="meta-pill low">Low</span></td><td>Accelerace platform</td><td>Review needed</td><td>Lilian</td></tr>
+          <tr><td>Student startup-projects</td><td>Student</td><td><span class="meta-pill low">Low</span></td><td>Accelerace platform</td><td>Review needed</td><td>Lilian</td></tr>
+          <tr><td>Active student startups w/ CVR</td><td>Student</td><td><span class="meta-pill low">Low</span></td><td>Accelerace platform + CVR survey</td><td>Review needed</td><td>Lilian</td></tr>
+          <tr><td>Number of events &amp; sign-ups</td><td>Both</td><td><span class="meta-pill">Unknown</span></td><td>Accelerace platform + Excel registers</td><td>Review needed</td><td>Lilian</td></tr>
+          <tr><td>Number of programmes, applicants &amp; accepted</td><td>Both</td><td><span class="meta-pill med">Medium</span></td><td>Accelerace platform + Excel registers</td><td>Review needed</td><td>Lilian</td></tr>
+          <tr><td>NPS score (selected programmes)</td><td>Student</td><td><span class="meta-pill">N/A</span></td><td>N/A</td><td>Not established</td><td>Lilian</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- CORE ACTIVITY TYPES -->
+  <div>
+    <div class="section-label">Core activity type definitions</div>
+
+    <div class="method-card" style="padding:0">
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Awareness activity &nbsp;<span class="tb tb-s">Student-facing</span></h3><p>Activity where the primary purpose is to create awareness of KU Lighthouse and its service offers. Types: Fairs (campus booths), Pop-ups (outreach events), Social (e.g. KU Festival), Intro presentations (classroom). Not counted: digital/online awareness, physical marketing, events where LH only provides location.</p></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Event &nbsp;<span class="tb tb-b">Both tracks</span></h3><p>An event where KU Lighthouse hosts or co-hosts the activity. It can be both open to the public and closed events. The event needs a sign-up for that particular one-off activity (if the event does not have a digital pre-sign-up requirement, the sign-up is count of persons in the room). The event may take place over several days, but the sign-up is a one-off and there is no application process. An event is not counted if KU Lighthouse only contributes with location.</p></div>
+      <div style="padding:14px 20px"><h3 style="margin-bottom:5px">Programme &nbsp;<span class="tb tb-b">Both tracks</span></h3><p>A programme where KU Lighthouse hosts or co-hosts the activity. A programme is a series of coherent activities that runs over a period of time and is targeted towards the same cohort of participants, who take part in a series of learning activities. Participants go through an application process to register for the whole programme (not for each activity within the programme). The time for when to report number of applications is counted in the quarter where the programme admission takes place.</p>
+      <div style="margin-top:8px;padding:10px 14px;border-left:3px solid #5b21b6;background:#ede9fe;border-radius:0 6px 6px 0;font-size:11px;color:#3b1f6e;line-height:1.6">Data recommendation: There is a shared challenge in achieving a common understanding of how to categorise our services — which activities should be counted as an awareness activity, an event, or a programme. What is counted directly determines the KPI figures reported, and results can vary significantly from period to period without comparability if clear methodological decisions are not made. Recommendation: agree on shared definitions that are understandable at the operational level and used consistently across Lighthouse.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- BOTH TRACKS -->
+  <div>
+    <div class="section-label">Both tracks — indicator definitions &nbsp;<span class="tb tb-b">Both tracks</span></div>
+    <div class="method-card" style="padding:0">
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Number of events &amp; sign-ups</h3><p>Count of events hosted or co-hosted by KU Lighthouse, and total number of sign-ups. If no official sign-ups, head count is used (e.g. community breakfast). Data is drawn from a collection of sources: the Accelerace platform, excel registers and external event sign-ups. All collected in KPI_data_events.xlsx.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> It is not yet fully clarified who at circle level is responsible for reporting event data. A shared event register has been created by the data responsible; event owners manually add events not on the platform. Events outside the Accelerace platform (e.g. closed institute events) are also included but require manual entry.</div><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #5b21b6;background:#ede9fe;border-radius:0 6px 6px 0;font-size:11px;color:#3b1f6e;line-height:1.6">Data recommendation: Events from the Empower and Support teams in UCPH Lighthouse are not systematically included, and the reported figure may therefore be incomplete. Note that a methodological change was applied between 2025 and 2026 — figures are therefore not directly comparable across years. Recommendation: establish a formal process for data collection across teams if a complete picture of event engagement is to be reported going forward.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Number of programmes, applicants &amp; accepted</h3><p>Count of programmes, number of applicants, and number of participants accepted. Data is drawn from a collection of sources: the Accelerace platform and Excel registers. All collected in KPI_data_programmes.xlsx.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issues:</strong> Programme phases (application, enrolled, completed) are not standardised across all programmes on the platform, affecting comparability. Cross-faculty or cross-university programmes lack a standardised method for faculty attribution — current practice is inconsistent across indicators. Explore programme data is delivered by an external partner (CBS) and requires additional manual processing to extract applicant and accepted figures in a comparable format.</div><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #5b21b6;background:#ede9fe;border-radius:0 6px 6px 0;font-size:11px;color:#3b1f6e;line-height:1.6">Data recommendation: Applicants are either individuals or teams depending on the programme — SPARK Denmark and Lighthouse Launch report project/team applications, all others report individual applications. Applicant numbers and acceptance ratios are therefore not directly comparable across programmes; accepted individuals is the most consistent cross-programme metric. Recommendation: split applicant data into individual and team columns in the source data. Note: Open Entrepreneurship does not operate with a formal application or acceptance process and will always appear as zero in this table. Additionally, Lighthouse Launch does not currently collect academic level data — this field will remain incomplete for that programme until collection is established.</div></div>
+      <div style="padding:14px 20px"><h3 style="margin-bottom:5px">NPS score (selected programmes)</h3><p>Evaluation survey sent at the end of specific selected programmes, using a numeric score scale from 0–10. Measures participants' perceived value and quality of the programmes, based on their willingness to recommend them to others. Data infrastructure not yet established.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> It has not yet been defined which programmes should be evaluated with an NPS score. Implementation requires a decision and setup in the programme evaluation structure.</div></div>
+    </div>
+  </div>
+
+  <!-- STUDENT TRACK -->
+  <div>
+    <div class="section-label">Student track — indicator definitions &nbsp;<span class="tb tb-s">Student-facing</span></div>
+    <div class="method-card" style="padding:0">
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Curricular courses supported</h3><p>Number of university courses that include innovation or entrepreneurship elements delivered in collaboration with Lighthouse.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> Data is currently tracked by intervention, not by unique course or unique student. The same student may be counted multiple times if Lighthouse has multiple interventions in the same course. Manual adjustment is applied. It is being explored whether data can be pulled from Absalon/STADS to semi-automate extraction.</div><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #5b21b6;background:#ede9fe;border-radius:0 6px 6px 0;font-size:11px;color:#3b1f6e;line-height:1.6">Data recommendation: The underlying data collection for curricular courses and student participants are structured around interventions rather than unique courses and student participants. Current numbers have been manually adjusted to avoid double-counting. Recommendation: restructure data collection to track unique courses and students per course, which will simplify reporting and improve data reliability going forward. Explore whether data can be pulled directly from the course catalogue.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Students in curricular courses</h3><p>Number of students participating in curricular courses that contain Lighthouse-supported innovation or entrepreneurship content. Known limitation: based on course capacity, not actual attendance — likely overestimated. Multiple interventions in the same course may count students more than once.</p></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Educators in capacity building</h3><p>Number of educators in capacity-building activities delivered by Lighthouse. New from 2026 — not trackable in 2025. Logging implemented January 2026.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #5b21b6;background:#ede9fe;border-radius:0 6px 6px 0;font-size:11px;color:#3b1f6e;line-height:1.6">Data recommendation: Establish tracking of unique individuals across activities — currently the same educator may be counted multiple times. Start tracking faculty.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">ECTS projects</h3><p>Count of innovation- or entrepreneurship-related ECTS-bearing projects supported by Lighthouse. Demonstrates deeper academic integration of innovation.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> Currently only the subset of ECTS projects in contact with Lighthouse can be reported. Ways to tag innovation and entrepreneurship projects more broadly are being explored.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Student awareness (activities and student reach)</h3><p>The count of awareness activities and students participating in awareness activities. Awareness activity definition is above.</p></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Student leads</h3><p>Number of intro meetings booked via Gecko Booking. Open Lighthouse is excluded due to insufficient data quality — participant type and faculty are not logged, making the data unreliable for monitoring purposes. Email leads are not tracked.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issues:</strong> Email-based leads require new tracking infrastructure before they can be included. Gecko booking categories need updating for more precise faculty data. Q1 2026 data is based on intro bookings only — it is being considered whether first-time Gecko bookings across all booking types would be a more meaningful measure.</div><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #5b21b6;background:#ede9fe;border-radius:0 6px 6px 0;font-size:11px;color:#3b1f6e;line-height:1.6">Data recommendation: Student leads currently tracks Intro Meetings only. Open Lighthouse participants and email-based leads are not included — the former due to insufficient data quality on participant type and faculty, the latter due to lack of tracking infrastructure. Recommendation: establish a clear student lead definition and data structure that supports a consistent count going forward.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Student users (platform)</h3><p>Number of community lobby users, community enrolled users, and programme (KU innovators, Health Innovators and Lighthouse Launch) users (not counting application phase) on the Accelerace platform.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issues:</strong> No differentiation between active and inactive users, or between students and other user types. A historical data error was identified in May 2026: some KU Innovators participants were missing from the 2025 totals due to incorrect phase handling on the platform — 2025 figures are therefore undercounted. A decision on whether to correct retroactively is pending. Door counter data is not available.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Student startup-projects</h3><p>Number of community lobby startups, community enrolled startups, and programme startups on the Accelerace platform.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> No clear definition of what constitutes a student startup-project. All platform entries are counted regardless of academic level or team composition. The same historical data error affecting student users (missing KU Innovators participants) also affects this indicator.</div><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #5b21b6;background:#ede9fe;border-radius:0 6px 6px 0;font-size:11px;color:#3b1f6e;line-height:1.6">Data recommendation: The indicators are based on registered users on the platform, without clear differentiation between active and inactive users and academic level. As a result, the indicator names "Student users" and "Student startup-projects" may be somewhat misleading and may be overcounted. Furthermore, there is currently no robust methodology for tracking student startups with CVR registration — figures are manually collected and difficult to verify systematically. Recommendation: consider auditing the platform data to establish a standard for data collection and analysis before using these numbers for strategic decision-making. A CVR data collection methodology should also be established.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Active student startups with CVR</h3><p>Number of enrolled student startups on the platform that confirm having established a CVR number in the reporting year. Measures real company formation.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> Q1 2026 figure is based on an experimental CVR scrape of startup and founder names from the platform — a methodological change from the previous survey-based method. This shift is not yet formally documented. A decision on whether to adopt the scrape method permanently or revert to surveys is pending. No systematic quarterly collection process exists.</div></div>
+    </div>
+  </div>
+
+
+  <!-- RESEARCHER TRACK -->
+  <div>
+    <div class="section-label">Researcher track — indicator definitions &nbsp;<span class="tb tb-r">Researcher-facing</span></div>
+    <div class="method-card" style="padding:0">
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Innovation leads registered</h3><p>Number of activity inputs (innovation leads) from UCPH researchers logged in Inteum. Provides a very early and systematic overview of the innovation and impact potential among UCPH researchers.</p><p style="margin-top:8px">A lead is defined as a researcher who possesses research findings, knowledge, or results with the potential to generate societal impact and/or be commercialised. The researcher is in contact with KU Lighthouse — either through outreach initiated by Lighthouse or by having proactively approached Lighthouse themselves. This early engagement marks the starting point for identifying and supporting promising ideas that may evolve into innovative solutions, spin-outs, or partnerships — eventually leading to societal impact.</p></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Active cases (Empower)</h3><p>Number of active cases in the Empower portfolio: assumed IDFs that are not closed or out-licensed. Provides an overview of the caseload Empower is actively supporting.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> Data quality is unknown — the figure comes from Karin and lacks an established data source and reporting process. Clarification of data source and process is needed.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">IDFs — Invention Disclosure Forms</h3><p>Number of invention disclosures formally registered through Empower. The formal first step in the commercialisation process, providing an early and systematic overview of innovation potential among UCPH researchers.</p></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Licensing agreements</h3><p>Number of license agreements signed at UCPH. Measures the extent of research-based knowledge transfer through new licensing agreements with external partners.</p></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">Spin-outs formed</h3><p>Number of spin-outs at UCPH, defined as companies that have entered into a license agreement with the university on the use of university-developed IP.</p></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">EiR-supported spin-outs</h3><p>Number of EiR-supported spin-outs at UCPH. Measures the effect of the Entrepreneur-in-Residence programme by tracking how many spin-outs are established with EiR support. New indicator 2026 — tracking infrastructure not yet established.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> No data is registered today. The programme is under development and data registration has not yet been established. Clarification needed on when and how registration will be set up as the programme develops.</div></div>
+      <div style="padding:14px 20px;border-bottom:0.5px solid #e8e8e8"><h3 style="margin-bottom:5px">PoC projects — applications &amp; funded</h3><p>Number of PoC project applications and number funded by UCPH. Provides a systematic overview of innovation projects applying for and receiving grants from KU to pursue innovation and impact potential. Note: when PoC application deadlines fall close to quarter-end, grants may shift to the next quarter.</p></div>
+      <div style="padding:14px 20px"><h3 style="margin-bottom:5px">InnoExplore — applications, support declarations &amp; funded</h3><p>Three indicators tracking engagement with Innovation Fund Denmark's InnoExplore scheme: number of applications submitted, number of support declarations from Empower, and number of projects funded.</p><div style="margin-top:8px;padding:10px 14px;border-left:3px solid #c47a10;background:#fef3cd;border-radius:0 6px 6px 0;font-size:11px;color:#7a4a05;line-height:1.6"><strong>Open issue:</strong> Data is not transferred to Inteum — it is currently a manual process managed by Julie/Hanne (manually read: applicants, supported, funded). Data quality and resources for manual updating are not yet clarified. A decision is needed: transfer to Inteum or allocate resource for manual reporting from Excel.</div></div>
+    </div>
+  </div>
+
+
+  <!-- BREAKDOWN DIMENSIONS -->
+  <div>
+    <div class="section-label">Breakdown dimensions &amp; reporting logic</div>
+    <div class="method-card"><h3>Student data — faculty breakdown</h3><p>Student indicators are broken down by faculty: SUND, SCIENCE, HUM, SAMF, JUR, TEO, Not from UCPH, Unknown, UCPH Across, UCPH Beyond, UCPH Unknown. Limitation: students in curricular courses, awareness student reach, student users, and programmes may span multiple faculties — there is no common practice for how to register. Participants are assigned to either a single faculty, UCPH Across or UCPH Beyond.</p></div>
+    <div class="method-card"><h3>Researcher data — faculty breakdown</h3><p>Researcher indicators are broken down at faculty and department level.</p></div>
+    <div class="method-card"><h3>Programme data — faculty, academic level and gender breakdown</h3><p>Programme participants are broken down by faculty, academic level (Bachelor/Master, PhD/Researcher, Graduate, Other/Not stated, Non-UCPH), and gender (Women, Men, Other, Not stated).</p></div>
+    <div class="method-card"><h3>Quarterly reporting logic</h3><p>Programmes: counted in the quarter when admission takes place — not when the round opened. Events: attributed to the quarter of the event's start date. PoC note: when PoC application deadlines fall close to quarter-end, grants may shift to the following quarter, which can make data appear inconsistent across periods.</p></div>
+    <div class="method-card"><h3>Data systems</h3><ul>
+      <li>Inteum — KU IP management system. All researcher commercialisation metrics except InnoExplore.</li>
+      <li>Accelerace platform — Programme and community management. Some programme and event sign-ups, student users, startup-projects, ECTS projects tracking.</li>
+      <li>Gecko Booking — Intro meeting bookings. Primary source for student leads.</li>
+      <li>Excel registers — Used across multiple teams and functions: awareness activities, curriculum and educator capacity building planning, InnoExplore tracking, some events and programmes. No system infrastructure support.</li>
+    </ul></div>
+  </div>
+
+</div>
+
+<div class="footer-strip" style="text-align:center">
+  <p>© UCPH Lighthouse</p>
+</div>
+
+</body>
+</html>
